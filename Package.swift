@@ -22,8 +22,8 @@
 import PackageDescription
 import Foundation
 
-let WIP = ["pax", "ipcrm", "ipcs", "mtree"]
-let TestWIP = ["paxTest", "mtreeTest"]
+let WIP = []
+let TestWIP = []
 
 let package = Package(
   name: "file_cmds",
@@ -62,6 +62,7 @@ private func packageRoot() -> URL {
 }
 func generateLibs() -> [Target] {
   var res = [Target]()
+    /*
   for i in ["BZip2", "Curses", "VIS"] {
     let t = Target.systemLibrary(
       name: "C\(i)",
@@ -71,6 +72,7 @@ func generateLibs() -> [Target] {
   }
   let k = Target.systemLibrary(name: "CLZMA", path: "Vendors/LZMA", pkgConfig: "liblzma", providers: [.brew(["xz"])] )
   res.append(k)
+     */
   return res
 }
 
@@ -92,19 +94,6 @@ func generateTargets() -> [Target] {
     if WIP.contains(i) { continue}
     let baseDeps : [Target.Dependency] = [.product(name: "CMigration", package: "CMigration"), .product(name: "Atomics", package: "swift-atomics")]
     var deps : [Target.Dependency] = baseDeps
-    if i == "df" {
-      deps += [.product(name: "xo", package: "libxo")]
-    }
-    if i == "ls" {
-      deps += [.target(name: "CCurses")]
-    }
-    if i == "gzip" {
-      deps += [.target(name: "CBZip2"), .target(name: "CLZMA")]
-
-    }
-    if i == "install" {
-      deps += [.target(name: "CVIS") ]
-    }
 
 //      let deps = baseDeps + [.target(name: "CCurses")] // + (additionalDeps[i] ?? []).map { .target(name: $0) }
 
@@ -117,7 +106,7 @@ func generateTargets() -> [Target] {
  
 
 func generateTestTargets() -> [Target] {
-  let skipTestsForNow = ["lsTest", "cpTest"]
+  let skipTestsForNow = []
 
     var res = [ Target]()
 
