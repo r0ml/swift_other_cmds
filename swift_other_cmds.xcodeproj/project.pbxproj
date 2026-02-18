@@ -23,9 +23,14 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		E7FB12A12F45304B00D238F4 /* swift_other_cmds */ = {
+		E7FB12DB2F45310600D238F4 /* Sources */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = swift_other_cmds;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E7FB12ED2F45312300D238F4 /* Tests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Tests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -44,8 +49,9 @@
 		E7FB12962F45304B00D238F4 = {
 			isa = PBXGroup;
 			children = (
-				E7FB12A12F45304B00D238F4 /* swift_other_cmds */,
 				E7FB12A02F45304B00D238F4 /* Products */,
+				E7FB12DB2F45310600D238F4 /* Sources */,
+				E7FB12ED2F45312300D238F4 /* Tests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -71,9 +77,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				E7FB12A12F45304B00D238F4 /* swift_other_cmds */,
 			);
 			name = swift_other_cmds;
 			packageProductDependencies = (
